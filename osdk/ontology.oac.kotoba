@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-3030
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.aerospacemanufacturingenablement.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-3030")
+  (:iri-base "https://itonami.cloud/ns/aerospace-manufacturing-enablement#")
+
+  (class :aerospace-manufacturing-enablement/AirframeAssemblyIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:aerospace-manufacturing-enablement/DomainGovernedArtifact])
+    (:primary-key :aerospace-manufacturing-enablement/entityId)
+    (:required [:aerospace-manufacturing-enablement/entityId :aerospace-manufacturing-enablement/aircraftRegistration :aerospace-manufacturing-enablement/assemblyStation :aerospace-manufacturing-enablement/intakeTimestamp :aerospace-manufacturing-enablement/priorityLevel :aerospace-manufacturing-enablement/isUrgent])
+    (:invariant "Every manufacturing phase transition must be authorized by the governor and logged to the audit ledger before execution.")
+    (:meaning "governor"))
+
+  (class :aerospace-manufacturing-enablement/CompositeLayupRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:aerospace-manufacturing-enablement/DomainGovernedArtifact])
+    (:primary-key :aerospace-manufacturing-enablement/entityId)
+    (:required [:aerospace-manufacturing-enablement/entityId :aerospace-manufacturing-enablement/plySchedule :aerospace-manufacturing-enablement/cureTemperatureCelsius :aerospace-manufacturing-enablement/cureDurationMinutes :aerospace-manufacturing-enablement/verificationStatus :aerospace-manufacturing-enablement/lastVerifiedAt])
+    (:invariant "No airworthiness evidence may be issued unless all linked NDT screenings have isPass=true and complianceScore >= 0.95.")
+    (:meaning "invariant"))
+
+  (class :aerospace-manufacturing-enablement/NdtDefectScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:aerospace-manufacturing-enablement/DomainGovernedArtifact])
+    (:primary-key :aerospace-manufacturing-enablement/entityId)
+    (:required [:aerospace-manufacturing-enablement/entityId :aerospace-manufacturing-enablement/inspectionMethod :aerospace-manufacturing-enablement/defectCount :aerospace-manufacturing-enablement/maxDefectSeverity :aerospace-manufacturing-enablement/screeningTimestamp :aerospace-manufacturing-enablement/isPass])
+    (:invariant "A composite layup record cannot proceed to NDT screening until verificationStatus equals 'verified' and lastVerifiedAt is non-null.")
+    (:meaning "gate"))
+
+  (class :aerospace-manufacturing-enablement/AssemblyActionDispatch
+    (:extends [:kotoba/Resource])
+    (:implements [:aerospace-manufacturing-enablement/DomainGovernedArtifact])
+    (:primary-key :aerospace-manufacturing-enablement/entityId)
+    (:required [:aerospace-manufacturing-enablement/entityId :aerospace-manufacturing-enablement/actionCode :aerospace-manufacturing-enablement/assignedStation :aerospace-manufacturing-enablement/dispatchTimestamp :aerospace-manufacturing-enablement/estimatedCompletionMinutes :aerospace-manufacturing-enablement/isRoboticsEnabled])
+    (:invariant "Manufacturing phases must execute in strict phaseOrder sequence; no phase may start until the preceding phase has completedAt set.")
+    (:meaning "invariant"))
+
+  (class :aerospace-manufacturing-enablement/AirworthinessEvidence
+    (:extends [:kotoba/Resource])
+    (:implements [:aerospace-manufacturing-enablement/DomainGovernedArtifact])
+    (:primary-key :aerospace-manufacturing-enablement/entityId)
+    (:required [:aerospace-manufacturing-enablement/entityId :aerospace-manufacturing-enablement/evidencePackageId :aerospace-manufacturing-enablement/issuanceTimestamp :aerospace-manufacturing-enablement/regulatoryAuthority :aerospace-manufacturing-enablement/complianceScore :aerospace-manufacturing-enablement/isCertified])
+    (:invariant "Assembly actions with isRoboticsEnabled=true require explicit robotics authorization from the governor before dispatch.")
+    (:meaning "authorization"))
+
+  (class :aerospace-manufacturing-enablement/ManufacturingPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:aerospace-manufacturing-enablement/DomainGovernedArtifact])
+    (:primary-key :aerospace-manufacturing-enablement/entityId)
+    (:required [:aerospace-manufacturing-enablement/entityId :aerospace-manufacturing-enablement/phaseName :aerospace-manufacturing-enablement/phaseOrder :aerospace-manufacturing-enablement/startedAt :aerospace-manufacturing-enablement/completedAt :aerospace-manufacturing-enablement/isCurrentPhase])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Represents a phase in the aerospace manufacturing state-graph lifecycle (intake, layup, NDT, dispatch, evidence)."))
+
+  (relation :aerospace-manufacturing-enablement/intakeToLayup
+    (:from :aerospace-manufacturing-enablement/AirframeAssemblyIntake)
+    (:to :aerospace-manufacturing-enablement/CompositeLayupRecord)
+    (:foreign-key :aerospace-manufacturing-enablement/entityId))
+
+  (relation :aerospace-manufacturing-enablement/layupToNdtScreening
+    (:from :aerospace-manufacturing-enablement/CompositeLayupRecord)
+    (:to :aerospace-manufacturing-enablement/NdtDefectScreening)
+    (:foreign-key :aerospace-manufacturing-enablement/entityId))
+
+  (relation :aerospace-manufacturing-enablement/screeningToActionDispatch
+    (:from :aerospace-manufacturing-enablement/NdtDefectScreening)
+    (:to :aerospace-manufacturing-enablement/AssemblyActionDispatch)
+    (:foreign-key :aerospace-manufacturing-enablement/entityId))
+
+  (relation :aerospace-manufacturing-enablement/dispatchToEvidence
+    (:from :aerospace-manufacturing-enablement/AssemblyActionDispatch)
+    (:to :aerospace-manufacturing-enablement/AirworthinessEvidence)
+    (:foreign-key :aerospace-manufacturing-enablement/entityId))
+
+  (relation :aerospace-manufacturing-enablement/phaseContainsIntake
+    (:from :aerospace-manufacturing-enablement/ManufacturingPhase)
+    (:to :aerospace-manufacturing-enablement/AirframeAssemblyIntake)
+    (:foreign-key :aerospace-manufacturing-enablement/entityId))
+
+  (action :aerospace-manufacturing-enablement/submit-assembly-intake
+    (:target :aerospace-manufacturing-enablement/AirframeAssemblyIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new airframe assembly intake record and transitions the manufacturing phase to intake."))
+
+  (action :aerospace-manufacturing-enablement/verify-composite-layup
+    (:target :aerospace-manufacturing-enablement/CompositeLayupRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a composite layup record as verified after cure parameters and ply schedule pass inspection."))
+
+  (action :aerospace-manufacturing-enablement/run-ndt-screening
+    (:target :aerospace-manufacturing-enablement/NdtDefectScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a non-destructive testing screening on a layup record and records defect findings."))
+
+  (action :aerospace-manufacturing-enablement/dispatch-assembly-action
+    (:target :aerospace-manufacturing-enablement/AssemblyActionDispatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Dispatches an assembly action to a manufacturing station or robotic cell based on screening results."))
+
+  (action :aerospace-manufacturing-enablement/issue-airworthiness-evidence
+    (:target :aerospace-manufacturing-enablement/AirworthinessEvidence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generates and issues an airworthiness evidence package after all manufacturing phases are complete."))
+
+  (action :aerospace-manufacturing-enablement/advance-manufacturing-phase
+    (:target :aerospace-manufacturing-enablement/ManufacturingPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions the state graph to the next manufacturing phase and marks the current phase as completed."))
+
+)
