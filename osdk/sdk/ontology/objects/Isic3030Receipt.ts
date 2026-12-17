@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CompositeLayupRecord } from './CompositeLayupRecord.js';
-import type { AssemblyActionDispatch } from './AssemblyActionDispatch.js';
+import type { Isic3030SchemeEntry } from './Isic3030SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace NdtDefectScreening {
+export namespace Isic3030Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'defectCount'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inspectionMethod'
-    | 'isPass'
-    | 'maxDefectSeverity'
-    | 'screeningTimestamp'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly dispatchRecords: AssemblyActionDispatch.ObjectSet;
-    readonly layupRecord: $SingleLinkAccessor<CompositeLayupRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic3030SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,21 +52,9 @@ export namespace NdtDefectScreening {
     /**
      *   property status: active
      *
-     *   display name: 'DefectCount'
-     */
-    readonly defectCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -76,27 +70,39 @@ export namespace NdtDefectScreening {
     /**
      *   property status: active
      *
-     *   display name: 'InspectionMethod'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly inspectionMethod: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsPass'
+     *   display name: 'ReceiptId'
      */
-    readonly isPass: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MaxDefectSeverity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly maxDefectSeverity: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningTimestamp'
+     *   display name: 'RootCid'
      */
-    readonly screeningTimestamp: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace NdtDefectScreening {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<NdtDefectScreening, NdtDefectScreening.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3030Receipt, Isic3030Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof NdtDefectScreening.Props = keyof NdtDefectScreening.Props,
-  > = $Osdk.Instance<NdtDefectScreening, OPTIONS, K>;
+    K extends keyof Isic3030Receipt.Props = keyof Isic3030Receipt.Props,
+  > = $Osdk.Instance<Isic3030Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof NdtDefectScreening.Props = keyof NdtDefectScreening.Props,
+    K extends keyof Isic3030Receipt.Props = keyof Isic3030Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface NdtDefectScreening extends $ObjectTypeDefinition {
+export interface Isic3030Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'NdtDefectScreening';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic3030Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: NdtDefectScreening.ObjectSet;
-    props: NdtDefectScreening.Props;
-    linksType: NdtDefectScreening.Links;
-    strictProps: NdtDefectScreening.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'NdtDefectScreening';
-    description: 'Non-destructive testing screening result for detecting internal defects in airframe or composite structures.';
-    displayName: 'NDT Defect Screening';
+    objectSet: Isic3030Receipt.ObjectSet;
+    props: Isic3030Receipt.Props;
+    linksType: Isic3030Receipt.Links;
+    strictProps: Isic3030Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic3030Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-3030.';
+    displayName: 'ISIC-3030 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,24 @@ export interface NdtDefectScreening extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      dispatchRecords: $ObjectMetadata.Link<AssemblyActionDispatch, true>;
-      layupRecord: $ObjectMetadata.Link<CompositeLayupRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic3030SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,21 +187,9 @@ export interface NdtDefectScreening extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DefectCount'
-       */
-      defectCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +205,39 @@ export interface NdtDefectScreening extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InspectionMethod'
+       *   display name: 'OntologyVerificationState'
        */
-      inspectionMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsPass'
+       *   display name: 'ReceiptId'
        */
-      isPass: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxDefectSeverity'
+       *   display name: 'RepositoryAnchorId'
        */
-      maxDefectSeverity: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningTimestamp'
+       *   display name: 'RootCid'
        */
-      screeningTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface NdtDefectScreening extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.NdtDefectScreening';
+    rid: 'ri.Isic3030Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const NdtDefectScreening = {
+export const Isic3030Receipt = {
   type: 'object',
-  apiName: 'NdtDefectScreening',
+  apiName: 'Isic3030Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.NdtDefectScreening',
+    rid: 'ri.Isic3030Receipt',
   },
-} satisfies NdtDefectScreening & { internalDoNotUseMetadata: { rid: string } } as NdtDefectScreening;
+} satisfies Isic3030Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic3030Receipt;

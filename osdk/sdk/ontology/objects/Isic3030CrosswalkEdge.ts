@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CompositeLayupRecord } from './CompositeLayupRecord.js';
-import type { ManufacturingPhase } from './ManufacturingPhase.js';
+import type { Isic3030ConceptNode } from './Isic3030ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AirframeAssemblyIntake {
+export namespace Isic3030CrosswalkEdge {
   export type PropertyKeys =
-    | 'aircraftRegistration'
-    | 'assemblyStation'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeTimestamp'
-    | 'isUrgent'
-    | 'priorityLevel'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly layupRecords: CompositeLayupRecord.ObjectSet;
-    readonly phaseRecord: $SingleLinkAccessor<ManufacturingPhase>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic3030ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AircraftRegistration'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly aircraftRegistration: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AssemblyStation'
+     *   display name: 'ConceptNodeId'
      */
-    readonly assemblyStation: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +58,15 @@ export namespace AirframeAssemblyIntake {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +82,33 @@ export namespace AirframeAssemblyIntake {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeTimestamp'
+     *   display name: 'MappingRelation'
      */
-    readonly intakeTimestamp: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsUrgent'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isUrgent: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PriorityLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly priorityLevel: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace AirframeAssemblyIntake {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AirframeAssemblyIntake, AirframeAssemblyIntake.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3030CrosswalkEdge, Isic3030CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AirframeAssemblyIntake.Props = keyof AirframeAssemblyIntake.Props,
-  > = $Osdk.Instance<AirframeAssemblyIntake, OPTIONS, K>;
+    K extends keyof Isic3030CrosswalkEdge.Props = keyof Isic3030CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic3030CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AirframeAssemblyIntake.Props = keyof AirframeAssemblyIntake.Props,
+    K extends keyof Isic3030CrosswalkEdge.Props = keyof Isic3030CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AirframeAssemblyIntake extends $ObjectTypeDefinition {
+export interface Isic3030CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AirframeAssemblyIntake';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic3030CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AirframeAssemblyIntake.ObjectSet;
-    props: AirframeAssemblyIntake.Props;
-    linksType: AirframeAssemblyIntake.Links;
-    strictProps: AirframeAssemblyIntake.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'AirframeAssemblyIntake';
-    description: 'Represents a submitted airframe assembly work-order intake record for a specific aircraft build.';
-    displayName: 'Airframe Assembly Intake';
+    objectSet: Isic3030CrosswalkEdge.ObjectSet;
+    props: Isic3030CrosswalkEdge.Props;
+    linksType: Isic3030CrosswalkEdge.Links;
+    strictProps: Isic3030CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic3030CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-3030 concepts to external registries.';
+    displayName: 'ISIC-3030 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,30 @@ export interface AirframeAssemblyIntake extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      layupRecords: $ObjectMetadata.Link<CompositeLayupRecord, true>;
-      phaseRecord: $ObjectMetadata.Link<ManufacturingPhase, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic3030ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AircraftRegistration'
+       *   display name: 'CanonicalTargetId'
        */
-      aircraftRegistration: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AssemblyStation'
+       *   display name: 'ConceptNodeId'
        */
-      assemblyStation: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,15 +193,15 @@ export interface AirframeAssemblyIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +217,33 @@ export interface AirframeAssemblyIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeTimestamp'
+       *   display name: 'MappingRelation'
        */
-      intakeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsUrgent'
+       *   display name: 'OntologyVerificationState'
        */
-      isUrgent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PriorityLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      priorityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface AirframeAssemblyIntake extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.AirframeAssemblyIntake';
+    rid: 'ri.Isic3030CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AirframeAssemblyIntake = {
+export const Isic3030CrosswalkEdge = {
   type: 'object',
-  apiName: 'AirframeAssemblyIntake',
+  apiName: 'Isic3030CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AirframeAssemblyIntake',
+    rid: 'ri.Isic3030CrosswalkEdge',
   },
-} satisfies AirframeAssemblyIntake & { internalDoNotUseMetadata: { rid: string } } as AirframeAssemblyIntake;
+} satisfies Isic3030CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic3030CrosswalkEdge;
